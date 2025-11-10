@@ -80,13 +80,13 @@ namespace AssetEmailNotifications
 </html>";
         }
 
-        public async Task SendEmailTemplateAsync(string toEmail, string title, string messageBody, List<string>? ccEmails = null)
+        public async Task SendEmailTemplateAsync(string toEmail, string title, string messageBody)
         {
             string htmlBody = BuildCommonEmailTemplate(title, messageBody);
-            await SendEmailAsync(toEmail, title, htmlBody, ccEmails);
+            await SendEmailAsync(toEmail, title, htmlBody);
         }
 
-        public async Task SendEmailAsync(string toEmail, string subject, string body, List<string>? ccEmails = null)
+        public async Task SendEmailAsync(string toEmail, string subject, string body)
         {
             if (string.IsNullOrWhiteSpace(toEmail))
             {
@@ -113,14 +113,14 @@ namespace AssetEmailNotifications
 
                 mailMessage.To.Add(new MailAddress(toEmail));
 
-                if (ccEmails != null)
-                {
-                    foreach (var cc in ccEmails)
-                    {
-                        if (!string.IsNullOrWhiteSpace(cc))
-                            mailMessage.CC.Add(new MailAddress(cc));
-                    }
-                }
+                //if (ccEmails != null)
+                //{
+                //    foreach (var cc in ccEmails)
+                //    {
+                //        if (!string.IsNullOrWhiteSpace(cc))
+                //            mailMessage.CC.Add(new MailAddress(cc));
+                //    }
+                //}
 
                 await smtpClient.SendMailAsync(mailMessage);
                 _logger.LogInformation("Email sent successfully to {Email}", toEmail);
@@ -214,19 +214,13 @@ namespace AssetEmailNotifications
                     continue;
                 }
 
-                var ccRecipients = new List<string>
-                 {
-                     "prenarayan@rlogical.com",
-                     "harnish.patel@rlogical.com"
-                 };
 
                 foreach (var email in emails)
                 {
                     await SendEmailTemplateAsync(
                         email,
                         "Asset Maintenance Due Today",
-                        $"Your asset '<b>{assetName}</b>' is scheduled for maintenance today ({maintenanceDate:dd MMM yyyy}).",
-                        ccRecipients
+                        $"Your asset '<b>{assetName}</b>' is scheduled for maintenance today ({maintenanceDate:dd MMM yyyy})."
                     );
 
                     _logger.LogInformation("Maintenance Email Sent to {0} for Asset: {1}", email, assetName);
@@ -246,8 +240,10 @@ namespace AssetEmailNotifications
                     ar.EndDate,
                     a.Name AS AssetName
                 FROM AssetRequest ar
-                INNER JOIN Asset a ON ar.AssetId = a.AssetId AND ar.OrgId = a.OrganizationId
-                WHERE ar.Status = 'Assigned'
+                INNER JOIN Asset a 
+                    ON ar.AssetId = a.AssetId 
+                   AND ar.OrgId = a.OrganizationId
+                WHERE ar.Status IN ('Assigned', 'Received')
                   AND CAST(ar.EndDate AS DATE) = CAST(GETDATE() AS DATE)";
 
             var cmd = new SqlCommand(query, con);
@@ -268,19 +264,12 @@ namespace AssetEmailNotifications
                     continue;
                 }
 
-                var ccRecipients = new List<string>
-                 {
-                     "prenarayan@rlogical.com",
-                     "harnish.patel@rlogical.com"
-                 };
-
                 foreach (var email in emails)
                 {
                     await SendEmailTemplateAsync(
                         email,
                          "Asset End Date Notification",
-                        $"Asset <b>{assetName}</b> has reached its end date today ({endDate:dd MMM yyyy}).",
-                        ccRecipients
+                        $"Asset <b>{assetName}</b> has reached its end date today ({endDate:dd MMM yyyy})."
                     );
 
                     _logger.LogInformation("Maintenance Email Sent to {0} for Asset: {1}", email, assetName);
@@ -288,96 +277,101 @@ namespace AssetEmailNotifications
             }
         }
 
-        public async Task CheckDepreciationAsync(CancellationToken cancellationToken)
+        public async Task CheckDepreciationAsync(int orgId, CancellationToken cancellationToken)
         {
             using var con = new SqlConnection(_connectionString);
             await con.OpenAsync(cancellationToken);
 
-            string query = @"SELECT AssetId, OrganizationId FROM Asset WHERE ActiveStatus = 1";
+            string query = @"
+        SELECT 
+            AssetId,
+            OrganizationId,
+            AssetPurchaseDate,
+            AssetDepreciationMonths,
+            Cost
+        FROM Asset
+        WHERE OrganizationId = @OrgId
+            AND AssetPurchaseDate IS NOT NULL
+            AND AssetDepreciationMonths IS NOT NULL
+            AND Cost IS NOT NULL";
 
             using var cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@OrgId", orgId);
+
             using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
 
-            var assets = new List<(int AssetId, int OrgId)>();
             while (await reader.ReadAsync(cancellationToken))
             {
-                assets.Add((reader.GetInt32(0), reader.GetInt32(1)));
-            }
+                int assetId = reader.GetInt32(reader.GetOrdinal("AssetId"));
+                // This is always equal to orgId but kept for consistency
+                int assetOrgId = reader.GetInt32(reader.GetOrdinal("OrganizationId"));
+                DateTime purchaseDate = reader.GetDateTime(reader.GetOrdinal("AssetPurchaseDate"));
+                int depMonths = reader.GetInt32(reader.GetOrdinal("AssetDepreciationMonths"));
+                int cost = reader.GetInt32(reader.GetOrdinal("Cost"));
 
-            foreach (var asset in assets)
-            {
-                double percent = await GetDepreciationPercentage(asset.OrgId, asset.AssetId);
+                double percent = CalculateDepreciation(purchaseDate, depMonths, cost);
 
                 if (percent >= 95)
                 {
-                    List<string> emails = await GetOrgUserEmailsAsync(asset.OrgId);
+                    var emails = await GetOrgUserEmailsAsync(assetOrgId);
+
                     if (emails == null || emails.Count == 0)
                     {
-                        _logger.LogWarning("No valid user emails found for OrgId: {0}", asset.OrgId);
+                        _logger.LogWarning("No user emails found for OrgId {0}", assetOrgId);
                         continue;
                     }
-
-                    var ccRecipients = new List<string>
-                 {
-                     "prenarayan@rlogical.com",
-                     "harnish.patel@rlogical.com"
-                 };
 
                     foreach (var email in emails)
                     {
                         await SendEmailTemplateAsync(
                             email,
                             "Asset Depreciation Alert",
-                            $"Asset ID {asset.AssetId} has reached {percent}% depreciation.",
-                            ccRecipients
+                            $"Asset ID {assetId} has reached {percent}% depreciation."
                         );
 
-                        _logger.LogInformation("Maintenance Email Sent to {0} for Asset: {1}", email, asset.AssetId);
+                        _logger.LogInformation("Depreciation Email Sent to {0} for Asset {1}", email, assetId);
                     }
                 }
             }
         }
 
-        public async Task<double> GetDepreciationPercentage(int orgId, int assetId)
+        public double CalculateDepreciation(DateTime purchaseDate, int depreciationMonths, decimal cost)
         {
-            using var con = new SqlConnection(_connectionString);
-            await con.OpenAsync();
+            DateTime today = DateTime.UtcNow.Date;
+            DateTime endDate = purchaseDate.AddMonths(depreciationMonths);
 
-            string query = @"
-        SELECT 
-            cd.Total AS TotalUnits,
-            (
-                SELECT ISNULL(SUM(ar.ConsumedUnit), 0)
-                FROM AssetRequest ar
-                WHERE ar.AssetId = cd.AssetId 
-                  AND ar.OrgId = @OrgId
-            ) AS ConsumedUnits
-        FROM ConsumableDetails cd
-        WHERE cd.AssetId = @AssetId";
+            // Same as your JavaScript
+            int totalDays = Math.Max(1, (int)Math.Ceiling((endDate - purchaseDate).TotalDays));
 
-            using var cmd = new SqlCommand(query, con);
-            cmd.Parameters.AddWithValue("@OrgId", orgId);
-            cmd.Parameters.AddWithValue("@AssetId", assetId);
+            int elapsedDays = (int)Math.Ceiling((today - purchaseDate).TotalDays);
+            elapsedDays = Math.Min(Math.Max(0, elapsedDays), totalDays);
 
-            using var reader = await cmd.ExecuteReaderAsync();
-            if (!reader.Read())
-                return 0;
+            double depreciatedAmount = ((double)cost * elapsedDays) / totalDays;
+            double percent = (depreciatedAmount / (double)cost) * 100;
 
-            int totalUnits = reader["TotalUnits"] != DBNull.Value
-                ? Convert.ToInt32(reader["TotalUnits"])
-                : 0;
-
-            int consumedUnits = reader["ConsumedUnits"] != DBNull.Value
-                ? Convert.ToInt32(reader["ConsumedUnits"])
-                : 0;
-
-            if (totalUnits == 0)
-                return 0;
-
-            double percent = (double)consumedUnits / totalUnits * 100;
             return Math.Round(percent, 2);
         }
 
+        public async Task<List<int>> GetAllOrganizationIdsAsync()
+        {
+            var result = new List<int>();
+
+            using var con = new SqlConnection(_connectionString);
+            await con.OpenAsync();
+
+            string query = @"SELECT DISTINCT OrganizationId FROM Asset WHERE ActiveStatus = 1";
+
+            using var cmd = new SqlCommand(query, con);
+            using var reader = await cmd.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                if (!reader.IsDBNull(0))
+                    result.Add(reader.GetInt32(0));
+            }
+
+            return result;
+        }
 
     }
 }

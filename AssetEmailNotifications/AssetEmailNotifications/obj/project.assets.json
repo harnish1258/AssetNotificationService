@@ -1993,23 +1993,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Rlogical-dev-34\\.nuget\\packages\\": {},
+    "C:\\Users\\rlogical-dev-44\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\AssetEmailNotifications.csproj",
+      "projectUniqueName": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\AssetEmailNotifications.csproj",
       "projectName": "AssetEmailNotifications",
-      "projectPath": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\AssetEmailNotifications.csproj",
-      "packagesPath": "C:\\Users\\Rlogical-dev-34\\.nuget\\packages\\",
-      "outputPath": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\obj\\",
+      "projectPath": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\AssetEmailNotifications.csproj",
+      "packagesPath": "C:\\Users\\rlogical-dev-44\\.nuget\\packages\\",
+      "outputPath": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Rlogical-dev-34\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\rlogical-dev-44\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],

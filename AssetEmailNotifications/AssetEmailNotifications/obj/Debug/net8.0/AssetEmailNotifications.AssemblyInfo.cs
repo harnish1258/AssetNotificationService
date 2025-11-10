@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AssetEmailNotifications")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0e0f74794c12ea652a7ca311f6de0694bec07286")]
 [assembly: System.Reflection.AssemblyProductAttribute("AssetEmailNotifications")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AssetEmailNotifications")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

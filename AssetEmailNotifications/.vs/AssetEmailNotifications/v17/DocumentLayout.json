@@ -1,30 +1,30 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\",
+  "WorkspaceRootPath": "D:\\AssetNotificationService\\AssetEmailNotifications\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\neha\\ams api\\emailnotification\\assetemailnotifications\\assetemailnotifications\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|solutionrelative:assetemailnotifications\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\neha\\ams api\\emailnotification\\assetemailnotifications\\assetemailnotifications\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\assetnotificationservice\\assetemailnotifications\\assetemailnotifications\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|solutionrelative:assetemailnotifications\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\neha\\ams api\\emailnotification\\assetemailnotifications\\assetemailnotifications\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|solutionrelative:assetemailnotifications\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\neha\\ams api\\emailnotification\\assetemailnotifications\\assetemailnotifications\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|solutionrelative:assetemailnotifications\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\neha\\ams api\\emailnotification\\assetemailnotifications\\assetemailnotifications\\emailnotifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\assetnotificationservice\\assetemailnotifications\\assetemailnotifications\\emailnotifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|solutionrelative:assetemailnotifications\\emailnotifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\neha\\ams api\\emailnotification\\assetemailnotifications\\assetemailnotifications\\emailsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\assetnotificationservice\\assetemailnotifications\\assetemailnotifications\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|solutionrelative:assetemailnotifications\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\assetnotificationservice\\assetemailnotifications\\assetemailnotifications\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|solutionrelative:assetemailnotifications\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\assetnotificationservice\\assetemailnotifications\\assetemailnotifications\\emailsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|solutionrelative:assetemailnotifications\\emailsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|d:\\assetnotificationservice\\assetemailnotifications\\assetemailnotifications\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{42FFF0B8-3ACE-4CB8-AF3E-34239EE81626}|AssetEmailNotifications\\AssetEmailNotifications.csproj|solutionrelative:assetemailnotifications\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,15 +34,19 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 2,
           "Children": [
             {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "EmailSettings.cs",
-              "DocumentMoniker": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\EmailSettings.cs",
+              "DocumentMoniker": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\EmailSettings.cs",
               "RelativeDocumentMoniker": "AssetEmailNotifications\\EmailSettings.cs",
-              "ToolTip": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\EmailSettings.cs",
+              "ToolTip": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\EmailSettings.cs",
               "RelativeToolTip": "AssetEmailNotifications\\EmailSettings.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -51,13 +55,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\Program.cs",
+              "DocumentMoniker": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\Program.cs",
               "RelativeDocumentMoniker": "AssetEmailNotifications\\Program.cs",
-              "ToolTip": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\Program.cs",
+              "ToolTip": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\Program.cs",
               "RelativeToolTip": "AssetEmailNotifications\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-06T13:34:11.749Z",
               "EditorCaption": ""
@@ -66,9 +70,9 @@
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "IEmailService.cs",
-              "DocumentMoniker": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\IEmailService.cs",
+              "DocumentMoniker": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\IEmailService.cs",
               "RelativeDocumentMoniker": "AssetEmailNotifications\\IEmailService.cs",
-              "ToolTip": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\IEmailService.cs",
+              "ToolTip": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\IEmailService.cs",
               "RelativeToolTip": "AssetEmailNotifications\\IEmailService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAqwA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -79,9 +83,9 @@
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "EmailService.cs",
-              "DocumentMoniker": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\EmailService.cs",
+              "DocumentMoniker": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\EmailService.cs",
               "RelativeDocumentMoniker": "AssetEmailNotifications\\EmailService.cs",
-              "ToolTip": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\EmailService.cs",
+              "ToolTip": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\EmailService.cs",
               "RelativeToolTip": "AssetEmailNotifications\\EmailService.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAADwv1AAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -90,11 +94,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "EmailNotifications.cs",
-              "DocumentMoniker": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\EmailNotifications.cs",
+              "DocumentMoniker": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\EmailNotifications.cs",
               "RelativeDocumentMoniker": "AssetEmailNotifications\\EmailNotifications.cs",
-              "ToolTip": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\EmailNotifications.cs",
+              "ToolTip": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\EmailNotifications.cs",
               "RelativeToolTip": "AssetEmailNotifications\\EmailNotifications.cs",
               "ViewState": "AgIAAAoAAAAAAAAAAAAgwBkAAABdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -103,13 +107,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\appsettings.json",
+              "DocumentMoniker": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\appsettings.json",
               "RelativeDocumentMoniker": "AssetEmailNotifications\\appsettings.json",
-              "ToolTip": "D:\\Neha\\AMS Api\\EmailNotification\\AssetEmailNotifications\\AssetEmailNotifications\\appsettings.json",
+              "ToolTip": "D:\\AssetNotificationService\\AssetEmailNotifications\\AssetEmailNotifications\\appsettings.json",
               "RelativeToolTip": "AssetEmailNotifications\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2025-11-06T06:37:28.208Z",
               "EditorCaption": ""

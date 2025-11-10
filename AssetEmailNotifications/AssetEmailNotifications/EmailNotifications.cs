@@ -27,7 +27,11 @@
 
                     await emailService.CheckMaintenanceDueAsync();
                     await emailService.CheckAssetEndDateFromRequestAsync();
-                    await emailService.CheckDepreciationAsync(stoppingToken);
+                    var orgIds = await emailService.GetAllOrganizationIdsAsync();
+                    foreach (var orgId in orgIds)
+                    {
+                        await emailService.CheckDepreciationAsync(orgId, stoppingToken);
+                    }
 
                     _logger.LogInformation(
                         "All email notification jobs executed at: {time}",
@@ -39,7 +43,7 @@
                     _logger.LogError(ex, "Error executing notification jobs");
                 }
 
-                await Task.Delay(TimeSpan.FromMinutes(3), stoppingToken);
+        await Task.Delay(TimeSpan.FromHours(24), stoppingToken);
             }
         }
     }

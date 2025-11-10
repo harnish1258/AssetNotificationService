@@ -8,7 +8,7 @@ namespace AssetEmailNotifications
 {
     public interface IEmailService
     {
-        Task SendEmailAsync(string toEmail, string subject, string body, List<string>? ccEmails = null);
+        Task SendEmailAsync(string toEmail, string subject, string body);
 
         Task<List<string>> GetOrgUserEmailsAsync(int organizationId);
 
@@ -16,9 +16,11 @@ namespace AssetEmailNotifications
 
         Task CheckAssetEndDateFromRequestAsync();
 
-        Task CheckDepreciationAsync(CancellationToken cancellationToken);
+        Task CheckDepreciationAsync(int orgId, CancellationToken cancellationToken);
 
-        Task<double> GetDepreciationPercentage(int orgId, int assetId);
+        double CalculateDepreciation(DateTime purchaseDate, int depreciationMonths, decimal cost);
+
+        Task<List<int>> GetAllOrganizationIdsAsync();
     }
 
 }
